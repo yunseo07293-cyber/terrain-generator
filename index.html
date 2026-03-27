@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 지형 생성기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="title-panel">
+    <h1>TERRAIN GEN</h1>
+    <p class="subtitle" id="subtitle-text">3D 지형 생성기</p>
+  </div>
+
+  <div id="info-panel" style="display:none;">
+    <div id="info-location"></div>
+    <div id="info-elevation"></div>
+  </div>
+
+  <div id="search-panel">
+    <div class="section-title">실제 지형 검색</div>
+    <div class="search-box">
+      <input type="text" id="location-input" placeholder="예: 에베레스트, 한라산, 후지산..." />
+      <button id="btn-search">검색</button>
+    </div>
+    <div id="search-results"></div>
+    <div id="search-status"></div>
+    <div id="real-terrain-controls" style="display:none;">
+      <div class="control-group">
+        <label>높이 배율</label>
+        <input type="range" id="elev-scale-slider" min="0.5" max="5" step="0.1" value="1.5" />
+        <span class="val" id="elev-scale-val">1.5</span>
+      </div>
+      <div class="control-group">
+        <label>줌 레벨</label>
+        <input type="range" id="zoom-slider" min="9" max="13" step="1" value="11" />
+        <span class="val" id="zoom-val">11</span>
+      </div>
+      <button id="btn-back-procedural" class="btn-secondary">절차적 생성으로 돌아가기</button>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div class="section-title">지형 파라미터</div>
+
+    <div class="control-group">
+      <label>높이</label>
+      <input type="range" id="height-slider" min="0.5" max="8" step="0.1" value="3" />
+      <span class="val" id="height-val">3.0</span>
+    </div>
+
+    <div class="control-group">
+      <label id="frequency-label">굴곡</label>
+      <input type="range" id="frequency-slider" min="0" max="5" step="0.1" value="1.5" />
+      <span class="val" id="frequency-val">1.5</span>
+    </div>
+
+    <div class="control-group">
+      <label id="octaves-label">밀도</label>
+      <input type="range" id="octaves-slider" min="1" max="8" step="1" value="5" />
+      <span class="val" id="octaves-val">5</span>
+    </div>
+
+    <div class="control-group">
+      <label>해수면</label>
+      <input type="range" id="water-slider" min="-1" max="2" step="0.05" value="0.2" />
+      <span class="val" id="water-val">0.2</span>
+    </div>
+
+    <div class="section-title" style="margin-top: 8px;">시각화</div>
+
+    <div class="control-group toggle-group">
+      <label>와이어프레임</label>
+      <button id="toggle-wire" class="toggle">OFF</button>
+    </div>
+
+    <div class="control-group toggle-group">
+      <label>자동 회전</label>
+      <button id="toggle-rotate" class="toggle active">ON</button>
+    </div>
+
+    <button id="btn-regenerate" class="btn-primary">🎲 새로 생성</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
